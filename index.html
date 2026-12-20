@@ -5,6 +5,14 @@
 <meta name="claude:search" content="Тренажёр для подготовки к зачёту по криминалистике (введение, криминалистическая техника): 53 вопроса с краткими ответами, карточки и тест с выбором ответа. Похож на приложение с флеш-картами.">
 <meta name="claude:search" content="Тренажёр для подготовки к зачёту по гражданскому процессу Республики Беларусь: 115 вопросов Костюк с краткими ответами и тестом с выбором ответа, а также отдельный подробный конспект по КГС РБ на 64 вопроса. Режимы чтения, карточек, отметки «знаю» и «повторить». Похож на приложение с флеш-картами.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1f2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Криминалистика">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
 <style>
 :root{--font:Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif;--bg:#f6f5f1;--sf:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e2e0d8;--ac:#1f5eff;--acs:#e8efff;--ok:#1a7f4b;--oks:#e3f5ea;--no:#c2410c;--nos:#fdeadf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -163,10 +171,210 @@ details.sv>summary{cursor:pointer;color:var(--ac);font-size:14px}
 #ov img{width:max(100%,720px)!important;max-width:none!important;margin:0!important}
 @media (min-width:1100px){#ov img{width:100%!important;max-width:1400px!important;margin:0 auto!important}}
 </style>
+<style id="ui2">
+/* ===== UI v2: тема «дело»: холодная бумага, чернила и жёлтая бирка вещдока ===== */
+:root{color-scheme:light;--bg:#eef1f2;--sf:#fff;--tx:#14222b;--mu:#566872;--bd:#d6dfe3;--ac:#0b5d73;--acs:#e0eff3;--ok:#17784a;--oks:#e0f3e8;--no:#b8470f;--nos:#fbe8da;--mk:#f6c915;--on-ac:#fff;--tab:68px;--sh:0 1px 2px rgba(20,34,43,.05),0 8px 24px -14px rgba(20,34,43,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1418;--sf:#161e24;--tx:#e6edf0;--mu:#93a4ad;--bd:#27343c;--ac:#5cc4de;--acs:#123039;--ok:#4cc38a;--oks:#10281d;--no:#ff9a62;--nos:#33200f;--on-ac:#04202a;--sh:0 0 0 rgba(0,0,0,0);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1418;--sf:#161e24;--tx:#e6edf0;--mu:#93a4ad;--bd:#27343c;--ac:#5cc4de;--acs:#123039;--ok:#4cc38a;--oks:#10281d;--no:#ff9a62;--nos:#33200f;--on-ac:#04202a;--sh:0 0 0 rgba(0,0,0,0);color-scheme:dark}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* шапка */
+header .top{display:flex!important;align-items:center;gap:8px;padding:12px 0 8px}
+header .bar{display:flex!important;height:5px;margin:0 0 4px}
+header .stats{display:block!important;font-size:12.5px;padding:4px 0 8px}
+h1{font-size:20px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center}
+.mk{position:relative;display:inline-block;flex:none;width:20px;height:24px;margin-right:10px;background:var(--mk);clip-path:polygon(32% 0,68% 0,100% 100%,0 100%)}
+.mk::after{content:"1";position:absolute;left:0;right:0;bottom:2px;text-align:center;font:700 11px/1 var(--font);color:#14222b}
+.top .theme{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:12px;background:var(--sf);border:1px solid var(--bd)}
+.top #inst{width:auto;padding:0 14px;font-size:14px;font-weight:700;background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.bar{background:var(--bd)}
+
+/* карточки, кнопки, фишки */
+.card{border-radius:16px;box-shadow:var(--sh)}
+.doc{border-radius:16px;box-shadow:var(--sh)}
+.pbox .doc{border-radius:14px}
+.btn,nav button{border-radius:12px;font-weight:600;transition:transform .08s,background-color .15s,border-color .15s}
+.btn:active:not(:disabled),.opt:active:not(:disabled){transform:scale(.985)}
+.primary{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.chip{border-radius:999px;font-weight:600}
+.chip.on{background:var(--ac);color:var(--on-ac);border-color:var(--ac)}
+.big{font-weight:700;letter-spacing:-.01em}
+.doc h2{font-weight:700;line-height:1.25}
+.gh{color:var(--ac);font-size:14.5px;font-weight:700;margin:22px 0 2px;padding:8px 12px;background:var(--acs);border-radius:10px}
+.dot{background:transparent;border:1.5px solid var(--mu)}
+.dot.k,.dot.r{border-color:transparent}
+.doc .dot{width:11px;height:11px}
+.nm{background:var(--mk);color:#14222b}
+.hook{border-radius:10px}
+.opt{border-radius:14px;background:var(--sf);transition:transform .08s,border-color .15s,background-color .15s}
+.opt b{font-weight:700}
+.bar2{height:6px}
+.bar2 i{transition:width .3s ease}
+input[type=search]{border-radius:12px}
+
+/* переключатель внутри тренажёра */
+#subn{display:flex;gap:4px;padding:4px;margin:2px 0 10px;background:var(--sf);border:1px solid var(--bd);border-radius:14px;overflow-x:auto}
+#subn[hidden]{display:none}
+#subn button{flex:1 0 auto;border:0;background:none;color:var(--mu);font-weight:600;border-radius:10px;padding:8px 12px;font-size:13.5px}
+#subn button.on{background:var(--ac);color:var(--on-ac)}
+
+/* карточки уведомления об установке */
+#a2hs{position:fixed;left:12px;right:12px;bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom,0px));z-index:31;background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);padding:14px 16px;font-size:15px;line-height:1.4}
+#a2hs b{display:block;font-size:16px;margin-bottom:2px}
+#a2hs .btn{margin-top:10px;width:100%;min-height:44px}
+
+/* телефон: нижняя панель вкладок */
+@media (max-width:700px){
+ header{border-bottom:0}
+ .navrow{position:fixed;left:0;right:0;bottom:0;z-index:30;display:block;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--sf) 90%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd)}
+ .navrow nav{display:flex;gap:2px;padding:0;overflow:visible}
+ #nav button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;padding:6px 2px 4px;border:0;background:none;color:var(--mu);font-size:12px;font-weight:600;border-radius:14px;--ic:var(--mu)}
+ #nav button::before{content:"";width:54px;height:30px;border-radius:15px;background:transparent;transition:background-color .18s}
+ #nav button::after{content:"";position:absolute;top:10px;left:50%;margin-left:-11px;width:22px;height:22px;background:var(--ic);-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+ #nav button.on{background:none;border:0;color:var(--tx);--ic:#14222b}
+ #nav button.on::before{background:var(--mk)}
+ main{padding-bottom:calc(var(--tab) + 28px + env(safe-area-inset-bottom,0px))}
+ main:has(.expl){padding-bottom:calc(var(--tab) + 104px + env(safe-area-inset-bottom,0px))}
+ .expl+.acts{bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px));padding:10px 12px}
+}
+/* компьютер и планшет: вкладки сверху */
+@media (min-width:701px){
+ header{position:sticky;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+ #nav{flex:1;gap:4px;padding:4px;background:var(--sf);border:1px solid var(--bd);border-radius:14px}
+ #nav button{flex:1;border:0;background:none;color:var(--mu);padding:9px 14px;font-size:15px;border-radius:10px}
+ #nav button.on{background:var(--ac);color:var(--on-ac)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#nav button[data-m=list]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6z'/%3E%3Cpath d='M14 3v5h5M9 13h7M9 17h7'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6z'/%3E%3Cpath d='M14 3v5h5M9 13h7M9 17h7'/%3E%3C/svg%3E")}
+#nav button[data-m=tr]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='13' height='12' rx='2'/%3E%3Cpath d='M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='8' width='13' height='12' rx='2'/%3E%3Cpath d='M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3'/%3E%3C/svg%3E")}
+#nav button[data-m=proto]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 11h6M9 15h4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M9 11h6M9 15h4'/%3E%3C/svg%3E")}
+#nav button[data-m=lec]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M12 16v4M8 20h8M8 12l3-3 2 2 3-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M12 16v4M8 20h8M8 12l3-3 2 2 3-4'/%3E%3C/svg%3E")}
+
+/* ===== Телефон: удобство чтения и учёбы ===== */
+button,.chip,.opt,summary{touch-action:manipulation}
+.wrap{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+@media (max-width:700px){
+ /* кнопки «Показать ответ» и «Знаю / Повторить» остаются под большим пальцем */
+ .chips~.card>.acts:last-child{position:sticky;bottom:calc(var(--tab) + 8px + env(safe-area-inset-bottom,0px));z-index:5;margin:14px -4px 0;padding:18px 4px 4px;background:linear-gradient(to bottom,transparent,var(--sf) 38%)}
+ .chips~.card>.acts:last-child .btn{flex:1;min-height:52px;font-size:17px}
+ /* крупные зоны нажатия */
+ .chip{min-height:40px;display:inline-flex;align-items:center}
+ #subn button{min-height:42px}
+ .opt{min-height:56px}
+ .acts .btn{min-height:50px}
+ .card{padding:16px}
+ .big{line-height:1.35}
+ .ans{line-height:1.55}
+ .ans p,.ans li{margin:.55em 0}
+ .expl summary{padding:10px 0}
+}
+
+/* исправления: прилипание кнопок и значок темы */
+html,body{overflow-x:hidden;overflow-x:clip}
+.top #th{font-size:0;position:relative}
+.top #th::before{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;background:var(--tx);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8' fill='none'/%3E%3Cpath d='M12 4a8 8 0 0 0 0 16z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8' fill='none'/%3E%3Cpath d='M12 4a8 8 0 0 0 0 16z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ===== Новая шапка: заголовок, прогресс, счётчики и масштаб ===== */
+header .stats{display:none!important}
+header .top{padding:14px 0 10px}
+h1{font-size:22px;font-weight:800;letter-spacing:-.02em}
+header .bar{height:6px;margin:0}
+.sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 10px}
+.cnt{display:flex;gap:14px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.cnt span{display:inline-flex;align-items:center;gap:6px}
+.cnt i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cnt .k i{background:var(--ok)}.cnt .r i{background:var(--no)}.cnt .n i{border:1.5px solid var(--mu)}
+.zg{display:flex;align-items:center;flex:none;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.zg button{border:0;background:none;color:var(--tx);height:40px;padding:0;font-size:22px;font-weight:600;line-height:1;-webkit-user-select:none;user-select:none}
+.zg .zo,.zg .zi{width:42px}
+.zg .zp{min-width:56px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
+.zg button:active{background:var(--acs)}
+@media (max-width:700px){
+ .chips~.card>.acts:last-child{bottom:calc((var(--tab) + 8px + env(safe-area-inset-bottom,0px))/var(--zf,1))}
+ main{padding-bottom:calc((var(--tab) + 28px + env(safe-area-inset-bottom,0px))/var(--zf,1))}
+ main:has(.expl){padding-bottom:calc((var(--tab) + 104px + env(safe-area-inset-bottom,0px))/var(--zf,1))}
+ .expl+.acts{bottom:calc((var(--tab) + env(safe-area-inset-bottom,0px))/var(--zf,1))}
+}
+
+/* ===== Компактная шапка ===== */
+header .top{padding:8px 0 4px;gap:6px}
+h1{font-size:18px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;line-height:1.2}
+.mk{display:inline-block;width:16px;height:20px;margin-right:8px;vertical-align:-3px}
+.mk::after{font-size:10px;bottom:1px}
+.prow{display:flex;align-items:center;gap:12px;padding:2px 0 8px}
+.prow .bar{flex:1;height:4px}
+.prow .cnt{gap:10px;font-size:13px}
+.prow .cnt i{width:8px;height:8px}
+.top .theme,.top #th{width:36px;height:36px;border-radius:10px}
+.top #th::before{width:20px;height:20px}
+.top #inst{height:36px;padding:0 12px;font-size:13px}
+.zg button{height:36px;font-size:20px}
+.zg .zo,.zg .zi{width:38px}
+.zg{border-radius:10px}
+.sbar{display:none}
+
+/* ===== Таймер до зачёта и предложение установить ===== */
+#inst{display:none!important}
+h1{display:flex;align-items:center;overflow:hidden}
+.hx{display:block;min-width:0;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx small{display:block;font-size:11px;font-weight:600;color:var(--mu);letter-spacing:0}
+.hx b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0}
+.hx.soon b{color:var(--no)}
+.inb{display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding:10px 12px;background:var(--acs);border:1px solid var(--bd);border-radius:14px}
+.inb img{width:40px;height:40px;border-radius:10px;flex:none}
+.inb .tx{flex:1;min-width:0;font-size:13.5px;line-height:1.3;color:var(--mu)}
+.inb .tx b{display:block;font-size:15px;color:var(--tx);margin-bottom:1px}
+.inb .ac{display:flex;flex-direction:column;gap:4px;flex:none}
+.inb .btn{min-height:36px;padding:6px 12px;font-size:14px}
+.inb .later{border:0;background:none;color:var(--mu);font-size:13px;min-height:28px;padding:2px 6px;font-weight:600}
+
+/* ===== Низкая нижняя панель ===== */
+:root{--tab:54px}
+@media (max-width:700px){
+ .navrow{padding:3px 8px calc(3px + env(safe-area-inset-bottom,0px))}
+ #nav button{min-height:46px;padding:3px 2px 2px;gap:1px;font-size:11px}
+ #nav button::before{width:46px;height:25px;border-radius:13px}
+ #nav button::after{top:6px;width:19px;height:19px;margin-left:-9.5px}
+}
+
+/* ===== Экран первого входа и компактный тест ===== */
+#fi{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(8,14,18,.55)}
+#fi .fic{width:100%;max-width:440px;text-align:center;background:var(--sf);border-radius:24px;padding:22px 20px 12px;box-shadow:0 20px 50px -10px rgba(0,0,0,.5)}
+#fi img{width:64px;height:64px;border-radius:16px}
+#fi h2{font-size:21px;line-height:1.25;margin:12px 0 6px;letter-spacing:-.01em}
+#fi p{margin:0 0 16px;color:var(--mu);font-size:15px;line-height:1.4}
+#fi .btn{width:100%;min-height:56px;font-size:18px;border-radius:16px}
+#fi .later{display:block;width:100%;border:0;background:none;color:var(--mu);font-size:15px;font-weight:600;min-height:46px}
+#a2hs{z-index:70}
+@media (max-width:700px){
+ body:has(.bar2) #subn{display:none}
+ .bar2~.card{padding:10px}
+ .bar2~.card .big{font-size:16.5px;line-height:1.3;margin:0 0 6px}
+ .bar2~.card .opt{font-size:14.5px;line-height:1.3;padding:8px 10px;min-height:0;margin:6px 0 0;gap:8px}
+ .bar2~.card .opt b{width:22px;height:22px;font-size:12px}
+ .bar2~.meta{font-size:12.5px;margin-bottom:4px}
+ .expl+.acts{padding:6px 12px}
+ .expl+.acts .btn{min-height:44px}
+ main:has(.expl){padding-bottom:calc((var(--tab) + 70px + env(safe-area-inset-bottom,0px))/var(--zf,1))}
+}
+
+@media (max-width:700px){
+ body:has(.bar2) .inb{display:none}
+ .bar2~.card .opt{font-size:14px;line-height:1.28;padding:7px 9px}
+ .bar2~.card .big{font-size:16px}
+}
+
+/* убрана полоска прогресса в шапке */
+header .bar,.prow .bar{display:none!important}
+.prow{padding:0 0 6px;justify-content:flex-start}
+</style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="top"><h1>🔎 Криминалистика</h1></div>
+<div class="top"><h1><i class="mk" aria-hidden="true"></i>Криминалистика</h1></div>
 <div class="bar" id="bar"></div><div class="stats" id="st"></div>
 <nav id="sets" hidden></nav>
 <div class="navrow"><nav id="nav"><button data-m="list">Конспект</button><button data-m="tr">Тренажёр</button><button data-m="proto">Протоколы</button><button data-m="lec">Лекции</button></nav><button class="theme" id="th" aria-label="Тема">◐</button></div>
@@ -380,6 +588,227 @@ new MutationObserver(wrap).observe(document.querySelector("main"),{childList:tru
 let z0=100;try{z0=+localStorage.getItem("tp-page-zoom")||100}catch(e){}
 setZ(z0);wrap();
 render();
+</script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var top=$('.top'),th=$('#th');
+ if(top&&th)top.appendChild(th);
+ /* цвет строки состояния следует за темой */
+ var tc=$('meta[name=theme-color]');
+ function sync(){var c=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();if(tc&&c)tc.setAttribute('content',c)}
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sync)}catch(e){}
+ sync();
+ /* установка */
+ var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ var dp=null,btn=document.createElement('button');
+ btn.id='inst';btn.className='theme';btn.hidden=true;btn.textContent='Установить';
+ if(top)top.insertBefore(btn,th);
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(!standalone)btn.hidden=false});
+ btn.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;btn.hidden=true},function(){})};
+ addEventListener('appinstalled',function(){btn.hidden=true;var t=$('#a2hs');if(t)t.remove()});
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var seen=false;try{seen=localStorage.getItem('kr-a2hs')==='1'}catch(e){}
+ if(false){
+  var t=document.createElement('div');t.id='a2hs';
+  t.innerHTML='<b>Установите как приложение</b>Нажмите «Поделиться» в браузере и выберите «На экран “Домой”». Так оно откроется без адресной строки и будет работать без интернета.<button class="btn primary" type="button">Понятно</button>';
+  t.querySelector('button').onclick=function(){t.remove();try{localStorage.setItem('kr-a2hs','1')}catch(e){}};
+  document.body.appendChild(t);
+ }
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})});
+ }
+})();
+</script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ /* запоминаем, где вы остановились */
+ var KEY='kr-ui';
+ if(typeof goMode==='function'){
+  var g0=goMode;
+  goMode=function(m){g0(m);try{localStorage.setItem(KEY,mode)}catch(e){}};
+  var ok={list:1,cards:1,test:1,ptest:1,dtest:1,proto:1,lec:1,drill:1},s=null;
+  try{s=localStorage.getItem(KEY)}catch(e){}
+  if(s&&ok[s]&&s!==mode){g0(s);scrollTo(0,0)}
+ }
+ /* свайп по карточке: влево — дальше, вправо — назад */
+ var sx=0,sy=0,st=0,go=false;
+ function scrollable(el){while(el&&el!==document.body){if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true;el=el.parentElement}return false}
+ document.addEventListener('touchstart',function(e){
+  go=e.touches.length===1&&typeof mode!=='undefined'&&mode==='cards'&&!!$('#nx')&&!e.target.closest('input,.sv,#ov,.chips,.acts,summary')&&!scrollable(e.target);
+  if(go){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()}
+ },{passive:true});
+ document.addEventListener('touchend',function(e){
+  if(!go)return;go=false;
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>70&&Math.abs(dy)<45&&Date.now()-st<600){var b=$(dx<0?'#nx':'#pv');if(b)b.click()}
+ },{passive:true});
+ /* лёгкая вибрация при ответе в тесте */
+ document.addEventListener('click',function(e){
+  if(!navigator.vibrate||!e.target.closest('.opt'))return;
+  setTimeout(function(){navigator.vibrate($('.opt.bad')?[35,50,35]:15)},30);
+ });
+ /* экран не гаснет, пока вы читаете */
+ var wl=null;
+ function lock(){if(!('wakeLock' in navigator)||document.visibilityState!=='visible')return;navigator.wakeLock.request('screen').then(function(l){wl=l;l.addEventListener('release',function(){wl=null})}).catch(function(){})}
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&!wl)lock()});
+ lock();
+})();
+</script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var bar=$('#bar'),main=$('main');
+ if(!bar||!main)return;
+ /* счётчики вместо длинной строки */
+ var sb=document.createElement('div');sb.className='sbar';
+ sb.innerHTML='<div class="cnt" id="st2" aria-live="polite"></div><div class="zg" role="group" aria-label="Масштаб страницы"><button type="button" class="zo" aria-label="Отдалить">−</button><button type="button" class="zi" aria-label="Приблизить">+</button></div>';
+ bar.insertAdjacentElement('afterend',sb);
+ var prow=document.createElement('div');prow.className='prow';
+ sb.parentNode.insertBefore(prow,sb);prow.appendChild(bar);prow.appendChild($('#st2'));
+ var tp=$('.top');if(tp)tp.insertBefore(sb.querySelector('.zg'),$('#inst')||$('#th'));
+ sb.remove();
+ function counts(){
+  var n=($('#st')||{}).textContent||'',m=n.match(/\d+/g)||[];
+  $('#st2').innerHTML='<span class="k" title="Знаю"><i></i>'+(m[0]||0)+'</span><span class="r" title="Повторить"><i></i>'+(m[1]||0)+'</span><span class="n" title="Не открыто"><i></i>'+(m[2]||0)+'</span>';
+ }
+ if(typeof head==='function'){var h0=head;head=function(){h0();counts()}}
+ counts();
+ /* общий масштаб */
+ var lab={};
+ function docOn(){return typeof page!=='undefined'&&page&&page.isConnected}
+ function apply(){
+  var d=main.querySelector('.doc');
+  if(d){main.style.zoom='';main.style.setProperty('--zf','1')}
+  else{main.style.zoom=Z/100;main.style.setProperty('--zf',String(Z/100))}
+  lab.textContent=Math.round(Z)+'%';
+ }
+ function pz(v){
+  v=Math.round(Math.min(300,Math.max(50,v)));
+  if(docOn()){setZ(v)}
+  else{Z=v;try{localStorage.setItem('tp-page-zoom',v)}catch(e){};var r=$('#zr');if(r)r.value=v}
+  apply();
+ }
+ if(typeof setZ==='function'){var s0=setZ;setZ=function(v,x,y){s0(v,x,y);apply()}}
+ new MutationObserver(apply).observe(main,{childList:true});
+ apply();
+ /* кнопки: шаг 10%, при удержании повторяются */
+ var tm=null,iv=null;
+ function stop(){clearTimeout(tm);clearInterval(iv)}
+ function hold(btn,d){
+  btn.addEventListener('pointerdown',function(e){e.preventDefault();pz(Z+d);tm=setTimeout(function(){iv=setInterval(function(){pz(Z+d)},90)},380)});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){btn.addEventListener(ev,stop)});
+  btn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pz(Z+d)}});
+  btn.addEventListener('contextmenu',function(e){e.preventDefault()});
+ }
+ hold($('.zo'),-10);hold($('.zi'),10);
+ 
+})();
+</script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ /* ---- таймер до зачёта: 21.12.2026, 14:20 (Минск, UTC+3) ---- */
+ var EXAM=new Date('2026-12-21T14:20:00+03:00').getTime(),KEEP=8*36e5;
+ var h1=$('h1');
+ if(h1){
+  var base=h1.innerHTML;
+  h1.innerHTML='<i class="mk" aria-hidden="true"></i><span class="hx" role="timer"><small></small><b></b></span>';
+  var hx=h1.querySelector('.hx'),sm=hx.querySelector('small'),bb=hx.querySelector('b');
+  var p2=function(n){return (n<10?'0':'')+n};
+  function tick(){
+   var d=EXAM-Date.now();
+   if(d>0){
+    var days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),sec=Math.floor(d%6e4/1e3);
+    sm.textContent='До зачёта · 14:20';
+    bb.textContent=(days?days+' д ':'')+p2(h)+':'+p2(m)+':'+p2(sec);
+    hx.classList.toggle('soon',d<36e5);
+   }else if(-d<KEEP){
+    sm.textContent='Зачёт начался в 14:20';bb.textContent='Удачи!';hx.classList.remove('soon');
+   }else{
+    sm.textContent='';bb.textContent='Криминалистика';hx.classList.remove('soon');
+   }
+  }
+  tick();setInterval(tick,1000);
+  document.addEventListener('visibilitychange',tick);
+ }
+ /* ---- предложение установить приложение ---- */
+ var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(standalone)return;
+ var later=0;try{later=+localStorage.getItem('kr-inst-later')||0}catch(e){}
+ if(Date.now()-later<12*36e5)return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var dp=null,box=document.createElement('div');box.className='wrap';
+ box.innerHTML='<div class="inb"><img src="icon-192.png" alt=""><div class="tx"></div><div class="ac"><button class="btn primary" type="button" hidden>Установить</button><button class="later" type="button">Позже</button></div></div>';
+ var tx=box.querySelector('.tx'),go=box.querySelector('.btn'),lt=box.querySelector('.later');
+ tx.innerHTML='<b>Установите как приложение</b>Откроется сразу, без браузера, и будет работать без интернета.';
+ go.hidden=false;
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+ function sheet(){
+  if($('#a2hs'))return;
+  var t=document.createElement('div');t.id='a2hs';
+  t.innerHTML=ios
+   ?'<b>Как установить на iPhone</b>1. Нажмите «Поделиться» внизу браузера (квадрат со стрелкой).<br>2. Выберите «На экран “Домой”».<br>3. Нажмите «Добавить».<button class="btn primary" type="button">Понятно</button>'
+   :'<b>Как установить</b>1. Откройте меню браузера (⋮ или ⋯).<br>2. Выберите «Установить приложение» или «Добавить на главный экран».<button class="btn primary" type="button">Понятно</button>';
+  t.querySelector('button').onclick=function(){t.remove()};
+  document.body.appendChild(t);
+ }
+ go.onclick=function(){if(window.krInstall)krInstall(function(){box.remove()},go)};
+ lt.onclick=function(){box.remove();try{localStorage.setItem('kr-inst-later',Date.now())}catch(e){}};
+ addEventListener('appinstalled',function(){box.remove()});
+ var hd=$('header');if(hd)hd.insertAdjacentElement('afterend',box);
+})();
+</script>
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(standalone)return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var dp=null;
+ addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+ function steps(){
+  if(window.krCloseFi)krCloseFi();
+  if($('#a2hs'))return;
+  var t=document.createElement('div');t.id='a2hs';
+  t.innerHTML=ios
+   ?'<b>Выберите «На экран “Домой”»</b>В открывшемся меню «Поделиться» нажмите «На экран “Домой”», затем «Добавить».<button class="btn primary" type="button">Понятно</button>'
+   :'<b>Как установить</b>1. Откройте меню браузера (⋮ или ⋯).<br>2. Выберите «Установить приложение» или «Добавить на главный экран».<button class="btn primary" type="button">Понятно</button>';
+  t.querySelector('button').onclick=function(){t.remove()};
+  document.body.appendChild(t);
+ }
+ /* одна кнопка: Android и Chrome ставят сразу, iPhone открывает меню «Поделиться» */
+ window.krInstall=function(done,btn){
+  if(dp){var e=dp;dp=null;if(window.krCloseFi)krCloseFi();e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted'&&done)done()},function(){});return}
+  if(ios){
+   if(navigator.share){navigator.share({title:'Криминалистика',url:location.href}).catch(function(){})}
+   steps();return;
+  }
+  var old=btn?btn.textContent:'',t=0;if(btn)btn.textContent='Подождите…';
+  var iv=setInterval(function(){
+   t+=100;
+   if(dp){clearInterval(iv);if(btn)btn.textContent=old;krInstall(done,btn)}
+   else if(t>=1500){clearInterval(iv);if(btn)btn.textContent=old;steps()}
+  },100);
+ };
+ /* первый вход: сразу предлагаем добавить на рабочий экран */
+ var first=false;try{first=!localStorage.getItem('kr-first')}catch(e){}
+ if(!first)return;
+ setTimeout(function(){
+  var fi=document.createElement('div');fi.id='fi';
+  fi.innerHTML='<div class="fic" role="dialog" aria-modal="true"><img src="icon-192.png" alt=""><h2>Добавьте приложение на рабочий экран</h2><p>Откроется сразу, без браузера, и будет работать без интернета.</p><button class="btn primary" type="button">Добавить на рабочий экран</button><button class="later" type="button">Не сейчас</button></div>';
+  function close(){fi.remove();window.krCloseFi=null}
+  window.krCloseFi=close;
+  fi.querySelector('.btn').onclick=function(){krInstall(close,this)};
+  fi.querySelector('.later').onclick=close;
+  fi.addEventListener('click',function(e){if(e.target===fi)close()});
+  document.body.appendChild(fi);
+  var ib=$('.inb');if(ib&&ib.parentNode)ib.parentNode.remove();
+  try{localStorage.setItem('kr-first','1');localStorage.setItem('kr-inst-later',Date.now())}catch(e){}
+ },900);
+})();
 </script>
 </body>
 </html>

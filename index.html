@@ -4,7 +4,7 @@
 <title>Криминалистика — вопросы к зачёту</title>
 <meta name="claude:search" content="Тренажёр для подготовки к зачёту по криминалистике (введение, криминалистическая техника): 53 вопроса с краткими ответами, карточки и тест с выбором ответа. Похож на приложение с флеш-картами.">
 <meta name="claude:search" content="Тренажёр для подготовки к зачёту по гражданскому процессу Республики Беларусь: 115 вопросов Костюк с краткими ответами и тестом с выбором ответа, а также отдельный подробный конспект по КГС РБ на 64 вопроса. Режимы чтения, карточек, отметки «знаю» и «повторить». Похож на приложение с флеш-картами.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25, maximum-scale=6, user-scalable=yes, viewport-fit=cover">
 <meta name="theme-color" content="#eef1f2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Криминалистика">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
+
 <style>
 :root{--font:Calibri,Carlito,"Segoe UI",Roboto,Arial,sans-serif;--bg:#f6f5f1;--sf:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e2e0d8;--ac:#1f5eff;--acs:#e8efff;--ok:#1a7f4b;--oks:#e3f5ea;--no:#c2410c;--nos:#fdeadf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--sf:#1e2126;--tx:#e8e9eb;--mu:#9aa1ab;--bd:#2d3138;--ac:#7aa2ff;--acs:#1f2a44;--ok:#4cc38a;--oks:#14291f;--no:#ff9a62;--nos:#33200f;color-scheme:dark}}
@@ -63,7 +63,7 @@ input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bd);borde
 html{touch-action:auto}
 .pbox{overflow-x:auto;overflow-y:hidden;overflow-anchor:none}
 .psize{position:relative;margin:0 auto;overflow:hidden}
-.pbox .doc{position:absolute;left:0;top:0;width:600px;transform-origin:0 0;padding:16px 32px;font-size:18px;line-height:1.5}
+.pbox .doc{position:absolute;left:0;top:0;width:430px;transform-origin:0 0;padding:16px 32px;font-size:18px;line-height:1.5}
 .pbox .doc h2{font-size:21px}
 .pct{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#000a;color:#fff;padding:10px 18px;border-radius:8px;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s}
 .pct.on{opacity:1}
@@ -370,6 +370,48 @@ h1{display:flex;align-items:center;overflow:hidden}
 /* убрана полоска прогресса в шапке */
 header .bar,.prow .bar{display:none!important}
 .prow{padding:0 0 6px;justify-content:flex-start}
+
+/* ===== Свободный щипок-масштаб: отдалять/приближать всю страницу ===== */
+html,body{overflow-x:visible!important;max-width:none!important;touch-action:pan-x pan-y pinch-zoom!important}
+body{overscroll-behavior:auto!important}
+.ans,.pbox,.doc,.card,main{overflow-x:visible!important;touch-action:pan-x pan-y pinch-zoom!important}
+.ans{overflow-wrap:anywhere}
+.ans table,.ans pre{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+.pbox{overflow-y:visible!important}
+
+/* ===== Вкладка «Блиц» ===== */
+#nav button[data-m=blitz]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 2L4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E")}
+.bzh{display:flex;align-items:baseline;gap:10px;margin:2px 0 8px}.bzh b{font-size:36px;font-weight:800;letter-spacing:-.02em}
+.bzg{display:grid;gap:8px;margin-top:10px}
+.bzg .btn{min-height:50px;font-size:17px;white-space:normal;text-align:center}
+.bzt{display:block;width:100%;min-height:84px;resize:vertical;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);padding:10px 12px;font:inherit;font-size:16px;margin:4px 0 12px}
+.bzk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bzk span{background:var(--acs);color:var(--ac);border-radius:14px;padding:4px 10px;font-size:14px;font-weight:700}
+.bza{font-size:17px;line-height:1.5}.bza b{color:var(--ac)}
+.bzm{border-left:3px solid #f6c915;padding:6px 10px;margin:8px 0;background:var(--acs);border-radius:0 8px 8px 0;font-size:15px}
+.bzy{border:1px dashed var(--bd);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:15px;color:var(--mu)}
+.bzbar{position:sticky;bottom:calc((var(--tab) + 8px + env(safe-area-inset-bottom,0px))/var(--zf,1));z-index:5;display:flex;gap:8px;margin-top:12px;padding:12px 0 4px;background:linear-gradient(to bottom,transparent,var(--bg) 28%)}
+.bzbar .btn{flex:1;min-height:58px;font-size:16px;font-weight:700;white-space:normal;line-height:1.15;padding:6px}
+.bzbar small{display:block;font-weight:500;font-size:11px;color:var(--mu);margin-top:2px}
+.bzbar .b0{border:2px solid var(--no);background:var(--nos);color:var(--no)}
+.bzbar .b1{border:2px solid var(--bd)}
+.bzbar .b2{border:2px solid var(--ok);background:var(--oks);color:var(--ok)}
+.bzs{display:flex;gap:14px;font-size:15px;font-weight:700;margin:2px 0 8px;font-variant-numeric:tabular-nums}
+.bzp{font-size:14px;line-height:1.45;color:var(--mu);margin:6px 0 0}.bzp b{color:var(--tx)}
+
+/* ===== Шрифт как в iOS (SF Pro) ===== */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,input,textarea,select{font-family:var(--font)}
+body{font-size:17px;line-height:1.47;letter-spacing:-.011em;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3,.big{font-family:var(--font);font-weight:700;letter-spacing:-.022em;line-height:1.25}
+.big{font-size:21px}
+.ans,.da,.bza,.doc{font-size:17px;line-height:1.5;letter-spacing:-.012em}
+.ans b,.ans strong,.bza b{font-weight:650}
+.meta,small,.chip,nav button,#nav button{letter-spacing:-.005em}
+#nav button{font-weight:600}
+.btn,.opt,.chip{font-weight:600}
+.opt{font-weight:500;line-height:1.4}
+.cnt,.pct,#zv,.zp,h1 b,.bzs,.bzh b{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -573,7 +615,7 @@ $("#th").onclick=()=>{const d=document.documentElement,c=d.getAttribute("data-th
 try{const t=localStorage.getItem("tp-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
 let Z=100,box=null,size=null,page=null,pt;
 const badge=document.body.appendChild(Object.assign(document.createElement("div"),{className:"pct"}));
-function fit(){if(!page||!page.isConnected)return;const k=box.clientWidth/600*Z/100;page.style.transform="scale("+k+")";size.style.width=600*k+"px";size.style.height=page.offsetHeight*k+"px"}
+function fit(){if(!page||!page.isConnected)return;const k=box.clientWidth/430*Z/100;page.style.transform="scale("+k+")";size.style.width=430*k+"px";size.style.height=page.offsetHeight*k+"px"}
 const ro=new ResizeObserver(fit);
 function wrap(){const d=document.querySelector("main .doc");$(".zm").style.display=d?"":"none";if(!d||d.parentNode.className==="psize")return;
 box=document.createElement("div");box.className="pbox";size=document.createElement("div");size.className="psize";d.before(box);box.append(size);size.append(d);page=d;ro.disconnect();ro.observe(d);ro.observe(box);fit()}
@@ -808,6 +850,211 @@ render();
   var ib=$('.inb');if(ib&&ib.parentNode)ib.parentNode.remove();
   try{localStorage.setItem('kr-first','1');localStorage.setItem('kr-inst-later',Date.now())}catch(e){}
  },900);
+})();
+</script>
+<script>
+(function(){
+ if(typeof DATA==='undefined'||typeof render!=='function'||typeof goMode!=='function')return;
+ var KEY='kr-blitz',EXAM=new Date('2026-12-21T14:20:00+03:00').getTime();
+ var MIN=6e4,IV=[0,10,60,180,480,1440].map(function(m){return m*MIN});
+ var NAMES=['сейчас','через 10 мин','через 1 ч','через 3 ч','через 8 ч','через сутки'];
+ var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function sv(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+ var B={v:'menu',q:[],total:0,known:0,ok:0,hard:0,bad:0,shown:false,txt:'',iv:null,fi:0};
+ var $=function(s){return document.querySelector(s)};
+ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+ function strip(h){return h.replace(/<[^>]+>/g,'')}
+ function shuf(a){return typeof shuffle==='function'?shuffle(a):a.slice().sort(function(){return Math.random()-.5})}
+
+ /* ---------- состояние карточек ---------- */
+ function isDue(x){var s=st[x.n];return !s||s.d<=Date.now()}
+ function isWeak(x){
+  var s=st[x.n];
+  return prog[x.n]==='r'||(typeof wrong!=='undefined'&&wrong.indexOf(x.n)>=0)||(s&&s.s>0&&s.b<=1)
+ }
+ function pool(src){
+  var r;
+  if(src==='weak')r=DATA.filter(isWeak);
+  else if(src==='all')r=shuf(DATA);
+  else{
+   var rev=DATA.filter(function(x){return st[x.n]&&isDue(x)}).sort(function(a,b){return st[a.n].b-st[b.n].b||a.n-b.n});
+   var nw=DATA.filter(function(x){return !st[x.n]});
+   r=rev.concat(nw);
+  }
+  return r;
+ }
+ function readiness(){
+  var t=0;DATA.forEach(function(x){var s=st[x.n];if(s)t+=Math.min(s.b,5)/5});
+  return Math.round(t/DATA.length*100);
+ }
+ function fmt(ms){
+  if(ms<=0)return '0 мин';
+  var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/MIN);
+  return (d?d+' д ':'')+(h?h+' ч ':'')+(d?'':m+' мин');
+ }
+ function nextDue(){
+  var n=Infinity,now=Date.now();
+  DATA.forEach(function(x){var s=st[x.n];if(s&&s.d>now&&s.d<n)n=s.d});
+  return n===Infinity?0:n-now;
+ }
+
+ /* ---------- опорные слова ---------- */
+ function anchors(a){
+  var t=strip(a).replace(/([.!?])\s+/g,'$1\u0001').split('\u0001'),out=[];
+  t.forEach(function(s){
+   var m=s.match(/^([^:.;]{2,48}):/),m2=s.match(/^([^—:]{2,40}) — /),w;
+   if(m)w=m[1];else if(m2)w=m2[1];else w=s.replace(/[.!?]+$/,'').split(/\s+/).slice(0,3).join(' ');
+   w=(w||'').trim();if(w&&out.indexOf(w)<0)out.push(w);
+  });
+  return out.slice(0,7);
+ }
+ function bold(h){
+  return h.replace(/(<p>|\.\s)([А-ЯЁA-Z][^:.<—]{1,48}):/g,'$1<b>$2:</b>')
+          .replace(/(<p>)([^<—:]{2,40}) — /,'$1<b>$2</b> — ');
+ }
+ function acro(an){
+  var l=an.map(function(w){var c=w.replace(/[^А-Яа-яЁёA-Za-z]/g,'');return c?c.charAt(0).toUpperCase():''}).join('');
+  return l.length>=3?l.split('').join('·'):'';
+ }
+ function ansBlock(x){
+  var an=anchors(x.a),ac=acro(an);
+  return '<div class="bzk">'+an.map(function(w,i){return '<span>'+(i+1)+'. '+esc(w)+'</span>'}).join('')+'</div>'
+   +(ac?'<div class="meta">🔤 Первые буквы опор: <b>'+ac+'</b></div>':'')
+   +'<div class="bza" style="margin-top:8px">'+bold(x.a||'')+'</div>'
+   +(typeof slideBox==='function'?slideBox(x.n,'📑 Слайды лекции по этому вопросу',true):'');
+ }
+
+ /* ---------- экраны ---------- */
+ function menu(){
+  var due=pool('due'),weak=pool('weak'),left=EXAM-Date.now(),r=readiness();
+  var mins=Math.max(1,Math.round(due.length*50/60)),blocks=Math.ceil(mins/25);
+  var circle=Math.round(DATA.length*50/60);
+  var plan=left<=0?'Зачёт уже начался. Удачи!':
+   'До зачёта: <b>'+fmt(left)+'</b>. '+(due.length?'На повтор сейчас ≈ <b>'+mins+' мин</b> ('+blocks+' '+(blocks===1?'блок':'блока')+' по 25 мин с перерывом 5 мин). ':'Всё повторено. ')+'Один полный круг по всем карточкам ≈ '+circle+' мин.';
+  var nd=nextDue();
+  var goTxt=due.length?'⚡ Начать блиц ('+due.length+')':'Нет карточек на сейчас'+(nd?' · следующая '+fmt(nd).replace(/ $/,''):'');
+  $('#app').innerHTML=
+   '<div class="card"><div class="big" style="margin-bottom:4px">⚡ Блиц</div>'
+   +'<div class="bzh"><b>'+r+'%</b><span class="meta">готовность по блицу</span></div>'
+   +'<div class="bar2"><i style="width:'+r+'%"></i></div>'
+   +'<p class="bzp">'+plan+'</p>'
+   +'<p class="bzp">Как работает: сначала вспоминаешь ответ сам (5 секунд), потом смотришь и честно оцениваешь. Что не знаешь, возвращается через 10 минут, потом через час, 3 часа, 8 часов и сутки.</p></div>'
+   +'<div class="bzg">'
+   +'<button class="btn primary" id="bzGo" '+(due.length?'':'disabled')+'>'+goTxt+'</button>'
+   +'<button class="btn" id="bzWk" '+(weak.length?'':'disabled')+'>🎯 Только слабое ('+weak.length+')</button>'
+   +'<button class="btn" id="bzAl">🔀 Все карточки вперемешку ('+DATA.length+')</button>'
+   +'<button class="btn" id="bzFd">📜 Прогон лентой: вопрос и ответ подряд</button>'
+   +'<button class="btn" id="bzRs" style="font-size:14px;min-height:40px;color:var(--mu)">Сбросить прогресс блица</button>'
+   +'</div>';
+  $('#bzGo').onclick=function(){start('due')};
+  $('#bzWk').onclick=function(){start('weak')};
+  $('#bzAl').onclick=function(){start('all')};
+  $('#bzFd').onclick=function(){B.v='feed';B.fi=0;draw();scrollTo(0,0)};
+  $('#bzRs').onclick=function(){if(confirm('Сбросить расписание и готовность блица? Отметки в Конспекте не изменятся.')){st={};sv();draw()}};
+ }
+ function start(src){
+  var q=pool(src);if(!q.length)return;
+  B.q=q.slice();B.total=q.length;B.known=B.ok=B.hard=B.bad=0;B.shown=false;B.txt='';B.v='run';
+  draw();scrollTo(0,0);
+ }
+ function pause(){
+  clearInterval(B.iv);var n=5,b=$('#bzSh');if(!b)return;
+  b.disabled=true;b.textContent='Вспоминай… '+n;
+  B.iv=setInterval(function(){
+   var bb=$('#bzSh');if(!bb){clearInterval(B.iv);return}
+   n--;if(n<=0){clearInterval(B.iv);bb.disabled=false;bb.textContent='Показать ответ'}else bb.textContent='Вспоминай… '+n;
+  },1000);
+ }
+ function run(){
+  if(!B.q.length){B.v='res';return res()}
+  var x=B.q[0],s=st[x.n]||{b:0};
+  var stats='<div class="bzs"><span style="color:var(--ok)">✓ '+B.ok+'</span><span>~ '+B.hard+'</span><span style="color:var(--no)">✗ '+B.bad+'</span><span class="meta" style="margin-left:auto;font-weight:600">осталось '+B.q.length+'</span><button class="btn" id="bzX" style="padding:4px 10px;font-size:13px;min-height:0">меню</button></div>';
+  var h='<div class="bar2"><i style="width:'+(B.total?B.known/B.total*100:0)+'%"></i></div>'+stats
+   +'<div class="card"><div class="meta">'+esc(x.g||'')+' · № '+x.n+'</div><div class="big">'+x.q+'</div>';
+  if(!B.shown){
+   h+='<textarea class="bzt" id="bzT" placeholder="Скажи вслух или напиши ответ своими словами (необязательно)">'+esc(B.txt)+'</textarea>'
+    +'<button class="btn primary" id="bzSh" style="width:100%;min-height:50px;font-size:17px">Показать ответ</button>'
+    +'<div class="meta" style="text-align:center;margin-top:8px"><a href="#" id="bzSk" style="color:var(--mu)">показать без паузы</a></div></div>';
+  }else{
+   h+=(B.txt.trim()?'<div class="bzy"><b>Твой ответ:</b> '+esc(B.txt)+'</div>':'')+ansBlock(x)+'</div>'
+    +'<div class="bzbar">'
+    +'<button class="btn b0" data-g="0">✗ Не знал<small>через 10 мин</small></button>'
+    +'<button class="btn b1" data-g="1">~ С трудом<small>через 10 мин</small></button>'
+    +'<button class="btn b2" data-g="2">✓ Знал<small>'+NAMES[Math.min(5,s.b+1)]+'</small></button></div>';
+  }
+  $('#app').innerHTML=h;
+  $('#bzX').onclick=function(){B.v='menu';draw();scrollTo(0,0)};
+  if(!B.shown){
+   var t=$('#bzT');t.oninput=function(){B.txt=t.value};
+   $('#bzSh').onclick=function(){B.shown=true;draw();scrollTo(0,0)};
+   $('#bzSk').onclick=function(e){e.preventDefault();clearInterval(B.iv);B.shown=true;draw();scrollTo(0,0)};
+   pause();
+  }else{
+   document.querySelectorAll('.bzbar [data-g]').forEach(function(b){b.onclick=function(){grade(+b.dataset.g)}});
+  }
+ }
+ function grade(g){
+  var x=B.q.shift(),now=Date.now(),s=st[x.n]||{b:0,d:0,s:0,f:0};
+  s.s=(s.s||0)+1;s.t=now;
+  if(g===0){s.b=1;s.d=now+IV[1];s.f=(s.f||0)+1;B.bad++;B.q.splice(Math.min(3,B.q.length),0,x);prog[x.n]='r'}
+  else if(g===1){s.b=Math.max(1,s.b);s.d=now+IV[1];B.hard++;B.q.splice(Math.min(6,B.q.length),0,x)}
+  else{s.b=Math.min(5,s.b+1);s.d=now+IV[s.b];B.ok++;B.known++;if(s.b>=2&&prog[x.n]!=='k')prog[x.n]='k'}
+  st[x.n]=s;sv();try{save()}catch(e){}try{head()}catch(e){}
+  B.shown=false;B.txt='';draw();scrollTo(0,0);
+  if(navigator.vibrate)navigator.vibrate(g===0?[30,40,30]:12);
+ }
+ function res(){
+  var weak=pool('weak').length,r=readiness();
+  $('#app').innerHTML='<div class="card center"><div class="big">Блиц пройден 🎉</div>'
+   +'<p>Знал: <b>'+B.ok+'</b> · С трудом: <b>'+B.hard+'</b> · Не знал: <b>'+B.bad+'</b></p>'
+   +'<p class="meta">Готовность: <b>'+r+'%</b>. Слабых карточек: '+weak+'</p>'
+   +'<div class="bzg"><button class="btn primary" id="bzM">В меню блица</button>'
+   +(weak?'<button class="btn" id="bzW">🎯 Пройти слабое ('+weak+')</button>':'')+'</div></div>';
+  $('#bzM').onclick=function(){B.v='menu';draw()};
+  var w=$('#bzW');if(w)w.onclick=function(){start('weak')};
+ }
+ function feed(){
+  var x=DATA[B.fi];
+  $('#app').innerHTML='<div class="meta" style="margin-bottom:6px">Прогон · '+(B.fi+1)+' из '+DATA.length+' · листай свайпом влево/вправо</div>'
+   +'<div class="card"><div class="meta">'+esc(x.g||'')+' · № '+x.n+'</div><div class="big">'+x.q+'</div>'+ansBlock(x)+'</div>'
+   +'<div class="bzbar"><button class="btn" id="bzFp">← Назад</button><button class="btn" id="bzFm">В меню</button><button class="btn primary" id="bzFn">Дальше →</button></div>';
+  $('#bzFp').onclick=function(){go(-1)};$('#bzFn').onclick=function(){go(1)};
+  $('#bzFm').onclick=function(){B.v='menu';draw();scrollTo(0,0)};
+ }
+ function go(d){B.fi=Math.max(0,Math.min(DATA.length-1,B.fi+d));draw();scrollTo(0,0)}
+ var sx=0,sy=0,stt=0,sg=false;
+ document.addEventListener('touchstart',function(e){
+  sg=e.touches.length===1&&mode==='blitz'&&B.v==='feed'&&!e.target.closest('input,textarea,.sv,#ov,summary,.bzbar,.bzk');
+  if(sg){sx=e.touches[0].clientX;sy=e.touches[0].clientY;stt=Date.now()}
+ },{passive:true});
+ document.addEventListener('touchend',function(e){
+  if(!sg)return;sg=false;
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>70&&Math.abs(dy)<45&&Date.now()-stt<600)go(dx<0?1:-1);
+ },{passive:true});
+
+ function draw(){
+  clearInterval(B.iv);
+  if(B.v==='run')run();else if(B.v==='res')res();else if(B.v==='feed')feed();else menu();
+ }
+
+ /* ---------- подключение к приложению ---------- */
+ var nav=$('#nav');
+ if(nav&&!nav.querySelector('[data-m=blitz]')){
+  var b=document.createElement('button');b.dataset.m='blitz';b.textContent='Блиц';
+  b.onclick=function(){goMode('blitz')};nav.appendChild(b);
+ }
+ var r0=render;
+ render=function(){
+  if(mode==='blitz'){head();draw()}
+  else{clearInterval(B.iv);r0()}
+ };
+ var g1=goMode;
+ goMode=function(m){
+  if(m==='blitz'&&(B.v==='res'))B.v='menu';
+  g1(m);
+ };
+ if(mode==='blitz')render();
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 // Увеличьте номер версии, когда обновляете index.html: так приложение скачает новую копию.
-const V = 'krim-v9';
+const V = 'krim-v11';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 

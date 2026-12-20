@@ -412,6 +412,40 @@ h1,h2,h3,.big{font-family:var(--font);font-weight:700;letter-spacing:-.022em;lin
 .btn,.opt,.chip{font-weight:600}
 .opt{font-weight:500;line-height:1.4}
 .cnt,.pct,#zv,.zp,h1 b,.bzs,.bzh b{font-variant-numeric:tabular-nums}
+
+/* ===== Большие экраны: шире колонка и автомасштаб (ПК, 2K/4K) ===== */
+@media (min-width:1100px){
+
+ html:not(.pm) .wrap{max-width:980px;padding-left:24px;padding-right:24px}
+ html:not(.pm) .ans,html:not(.pm) .da,html:not(.pm) .bza,html:not(.pm) .doc{line-height:1.6}
+ html:not(.pm) .card{padding:22px 26px}
+ html:not(.pm) .opt{padding:14px 18px}
+ html:not(.pm) #pn{justify-content:center}
+ html:not(.pm) .pt .pg{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+ html:not(.pm) .pt svg{max-width:560px}
+ html:not(.pm) .lec .ch{gap:8px}
+ html:not(.pm) .pbox{max-width:640px;margin-left:auto;margin-right:auto}
+}
+
+/* ===== Конспект в две колонки на широких экранах ===== */
+@media (min-width:1100px){
+
+ html:not(.pm) body:has(.pbox) .wrap{max-width:1320px}
+ html:not(.pm) .pbox{max-width:none!important;overflow:visible!important}
+ html:not(.pm) .psize{width:auto!important;height:auto!important;overflow:visible!important}
+ html:not(.pm) .pbox .doc{position:static!important;transform:none!important;width:auto!important;padding:24px 36px 32px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;align-items:start;font-size:18px;line-height:1.55}
+ html:not(.pm) .pbox .doc>h3.gh{grid-column:1/-1;margin:18px 0 6px}
+ html:not(.pm) .pbox .doc>section{min-width:0;padding-bottom:18px}
+ html:not(.pm) .pbox .doc h2{font-size:21px}
+}
+
+/* режим «Телефон» на большом экране: узкая колонка как в приложении */
+@media (min-width:1100px){
+ html.pm .wrap{max-width:520px!important}
+ html.pm body:has(.pbox) .wrap{max-width:520px!important}
+ html #pcm{display:inline-flex}
+}
+#pcm{display:none;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1055,6 +1089,48 @@ render();
   g1(m);
  };
  if(mode==='blitz')render();
+})();
+</script>
+<script>
+/* автомасштаб интерфейса под ширину окна на больших экранах */
+(function(){
+ var b=document.body,base=1700;window.__fit=function(){fit()};
+ function fit(){
+  var w=window.innerWidth,z=1;
+  if(!document.documentElement.classList.contains("pm")&&w>=1500&&window.matchMedia("(hover:hover) and (pointer:fine)").matches)z=Math.min(1.7,w/base);
+  b.style.zoom=z>1.05?z.toFixed(3):"";
+  document.documentElement.style.setProperty("--bz",z>1.05?z.toFixed(3):"1");
+ }
+ fit();var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fit,120)});
+})();
+</script>
+<script>
+/* ползунок масштаба для двухколоночного конспекта */
+(function(){
+ var zv=document.getElementById("zv");if(!zv)return;
+ function ap(){var d=document.querySelector(".pbox .doc");if(!d)return;
+  var wide=window.matchMedia("(min-width:1100px)").matches&&!document.documentElement.classList.contains("pm"),z=parseInt(zv.textContent)||100;
+  d.style.zoom=wide&&z!==100?z/100:"";}
+ new MutationObserver(ap).observe(zv,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(ap).observe(document.getElementById("app"),{childList:true,subtree:true});
+ window.addEventListener("resize",ap);ap();
+})();
+</script>
+<script>
+/* кнопка «ПК / Телефон» в шапке */
+(function(){
+ var h=document.documentElement,top=document.querySelector(".top"),th=document.getElementById("th");if(!top)return;
+ var pm=false;try{pm=localStorage.getItem("tp-view")==="phone"}catch(e){}
+ var btn=document.createElement("button");btn.id="pcm";btn.type="button";
+ top.insertBefore(btn,th||null);
+ function set(v){pm=v;h.classList.toggle("pm",pm);
+  btn.textContent=pm?"🖥 Режим ПК":"📱 Режим телефона";
+  btn.setAttribute("aria-label",pm?"Переключить на режим ПК":"Переключить на режим телефона");
+  try{localStorage.setItem("tp-view",pm?"phone":"pc")}catch(e){}
+  if(window.__fit)window.__fit();
+  var d=document.querySelector(".pbox .doc");if(d)d.style.zoom="";
+  window.dispatchEvent(new Event("resize"));}
+ btn.onclick=function(){set(!pm)};set(pm);
 })();
 </script>
 </body>
